@@ -20,6 +20,7 @@ spec:
       containers:
         - name: weather-ml-app
           image: ksmith311/weather-ml-app:v1
+          imagePullPolicy: Always
           ports:
             - containerPort: 5000
           readinessProbe:
