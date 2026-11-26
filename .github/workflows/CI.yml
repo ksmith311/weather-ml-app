@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 env:
-  IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/weather-ml-app:v1
+  IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/weather-ml-app:v2
 
 jobs:
   build:
