@@ -2,14 +2,16 @@
 - name: Deploy weather-ml-app to Kubernetes
   hosts: localhost
   connection: local
+  vars:
+    k8s_dir: "{{ playbook_dir }}/../k8s"
   tasks:
     - name: Apply Deployment
-      ansible.builtin.command: kubectl apply -f {{ playbook_dir }}/deployment.yaml
+      ansible.builtin.command: kubectl apply -f {{ k8s_dir }}/deployment.yaml
       register: dep_out
       changed_when: "'unchanged' not in dep_out.stdout"
 
     - name: Apply Service
-      ansible.builtin.command: kubectl apply -f {{ playbook_dir }}/service.yaml
+      ansible.builtin.command: kubectl apply -f {{ k8s_dir }}/service.yaml
       register: svc_out
       changed_when: "'unchanged' not in svc_out.stdout"
 
